@@ -56,28 +56,17 @@ export default function Home() {
   const djSetsPromiseRef = useRef<Promise<DjSetsResponse | null> | null>(null);
   const randomPoolRef = useRef<DjSet[]>([]);
   const allDjSetsRef = useRef<DjSet[]>([]);
-  const heroSentinelRef = useRef<HTMLDivElement | null>(null);
-  const heroPassedRef = useRef(false);
   const wasSearchingRef = useRef(false);
   const isSearching = deferredQuery.trim().length > 0;
+  const [trafficSource, setTrafficSource] = useState("homepage");
 
   useEffect(() => {
-    const el = heroSentinelRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry?.isIntersecting || heroPassedRef.current) return;
-        heroPassedRef.current = true;
-        trackEvent("hero_passed");
-        observer.disconnect();
-      },
-      { threshold: 0 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
+    try {
+      const src = new URLSearchParams(window.location.search).get("src");
+      if (src && src.trim()) setTrafficSource(src.trim());
+    } catch {
+      /* ignore */
+    }
   }, []);
 
   useEffect(() => {
@@ -232,8 +221,6 @@ export default function Home() {
                 </div>
               </div>
             </section>
-
-            <div ref={heroSentinelRef} className="h-px w-full" aria-hidden />
           </>
         ) : null}
 
@@ -284,6 +271,7 @@ export default function Home() {
                     key={set.video_id}
                     set={set}
                     index={i}
+                    source={trafficSource}
                     showAddToCrate={false}
                   />
                 ))}

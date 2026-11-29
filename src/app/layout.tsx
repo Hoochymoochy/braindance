@@ -5,6 +5,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import AppShell from "@/app/components/AppShell";
 import { ThemeProvider } from "@/app/components/ThemeProvider";
+import VisitorAnalytics from "@/app/components/VisitorAnalytics";
 import { defaultMetadata } from "@/app/lib/site";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* <LocationGate /> */}
         <ThemeProvider>
           <AppShell>{children}</AppShell>
+          <VisitorAnalytics />
         </ThemeProvider>
         <Analytics />
         {umamiWebsiteId ? (
