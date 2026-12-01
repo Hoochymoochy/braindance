@@ -241,7 +241,7 @@ export function AddToCrateDialog({
 
     return (
       <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 p-4">
-        <div className="glass-bends w-full max-w-sm rounded-2xl p-6 shadow-lg">
+        <div className="glass-bends w-full max-w-sm rounded-2xl p-6">
           <h2 className="text-lg font-semibold text-gradient-bends">
             Save to a crate
           </h2>
@@ -413,7 +413,7 @@ export function AddToCrateDialog({
                           videoIds={crate.cover_video_ids}
                           name={crate.name}
                           size="sm"
-                          className="!h-10 !w-10 shadow-none"
+                          className="!h-10 !w-10"
                         />
                         <span className="min-w-0 flex-1">
                           <span
@@ -475,7 +475,7 @@ export function AddToCrateDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="add-to-crate-title"
-        className="glass-bends w-full max-w-lg rounded-2xl p-6 shadow-lg sm:p-7"
+        className="glass-bends w-full max-w-lg rounded-2xl p-6 sm:p-7"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
@@ -575,7 +575,6 @@ export function AddToCrateDialog({
                     videoIds={crate.cover_video_ids}
                     name={crate.name}
                     size="sm"
-                    className="shadow-sm"
                   />
                   <span className="min-w-0 flex-1 truncate text-base font-medium text-zinc-800 dark:text-zinc-100">
                     {crate.name}

@@ -36,9 +36,9 @@ export function useHomeHeaderSolid(): boolean {
 export function homeHeaderChromeClass(solid: boolean): string {
   return [
     "fixed left-0 right-0 top-0 z-50 pt-[env(safe-area-inset-top)]",
-    "transition-[background,border-color,box-shadow,backdrop-filter] duration-bends ease-bends",
+    "transition-[background,border-color,backdrop-filter] duration-bends ease-bends",
     solid
       ? "glass-nav-header border-b"
-      : "border-b border-transparent bg-transparent shadow-none backdrop-blur-none",
+      : "border-b border-transparent bg-transparent backdrop-blur-none",
   ].join(" ");
 }

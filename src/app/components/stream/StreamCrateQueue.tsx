@@ -112,7 +112,7 @@ export function StreamCrateQueue({
           </div>
           <Link
             href="/profile"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 bg-white/80 px-3 py-2 text-xs font-medium text-zinc-800 shadow-sm transition-colors hover:border-brand-from/40 hover:text-brand-from dark:border-brand-from/20 dark:bg-black/40 dark:text-zinc-100"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 bg-white/80 px-3 py-2 text-xs font-medium text-zinc-800 transition-colors hover:border-brand-from/40 hover:text-brand-from dark:border-brand-from/20 dark:bg-black/40 dark:text-zinc-100"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
             Back to profile

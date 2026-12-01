@@ -74,7 +74,7 @@ function LoginForm() {
   };
 
   return (
-    <div className="glass-bends w-full max-w-md rounded-2xl p-6 shadow-lg transition duration-300 sm:p-8">
+    <div className="glass-bends w-full max-w-md rounded-2xl p-6 transition duration-300 sm:p-8">
       <div className="mb-5 flex rounded-xl border border-black/10 p-1 dark:border-brand-from/20 sm:mb-6">
         <button
           type="button"
@@ -189,7 +189,7 @@ function LoginForm() {
 
 function LoginFormFallback() {
   return (
-    <div className="glass-bends w-full max-w-md rounded-2xl p-6 shadow-lg sm:p-8">
+    <div className="glass-bends w-full max-w-md rounded-2xl p-6 sm:p-8">
       <div className="mb-5 h-10 animate-pulse rounded-xl bg-black/5 dark:bg-white/10 sm:mb-6" />
       <div className="mx-auto mb-5 h-8 w-48 animate-pulse rounded bg-black/5 dark:bg-white/10 sm:mb-6 sm:h-9" />
       <div className="space-y-4 sm:space-y-6">

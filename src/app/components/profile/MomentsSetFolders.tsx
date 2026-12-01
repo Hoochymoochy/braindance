@@ -65,7 +65,7 @@ export function MomentsSetFolders({
                 href={`/stream/${group.video_id}`}
                 className="flex min-w-0 flex-1 items-center gap-3 py-3 pr-1"
               >
-                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-sm bg-zinc-200 shadow-sm dark:bg-zinc-900 sm:h-14 sm:w-20">
+                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-sm bg-zinc-200 dark:bg-zinc-900 sm:h-14 sm:w-20">
                   <YoutubeThumbImage
                     videoId={group.video_id}
                     sizes="160px"

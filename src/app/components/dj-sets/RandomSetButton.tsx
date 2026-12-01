@@ -89,7 +89,7 @@ export function RandomSetButton({
       disabled={busy}
       onClick={() => void goRandomSet()}
       className={cn(
-        "group inline-flex items-center gap-2 rounded-full bg-zinc-900 font-medium text-white transition-[background-color,transform,box-shadow,opacity] duration-bends-fast ease-bends hover:cursor-pointer hover:bg-zinc-800 hover:shadow-[0_10px_28px_rgba(0,0,0,0.22)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 dark:bg-brand-from dark:text-zinc-950 dark:hover:bg-brand-via",
+        "group inline-flex items-center gap-2 rounded-full bg-zinc-900 font-medium text-white transition-[background-color,transform,opacity] duration-bends-fast ease-bends hover:cursor-pointer hover:bg-zinc-800 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 dark:bg-brand-from dark:text-zinc-950 dark:hover:bg-brand-via",
         size === "header"
           ? "px-4 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm"
           : "px-6 py-3 text-sm",

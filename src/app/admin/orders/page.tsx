@@ -126,7 +126,7 @@ export default function AdminOrdersPage() {
         </button>
 
         {filtersOpen ? (
-          <div className="absolute right-0 top-full z-20 mt-1.5 w-64 rounded-lg border border-black/8 bg-[var(--page-bg)]/95 p-3 shadow-md backdrop-blur-md dark:border-white/10">
+          <div className="absolute right-0 top-full z-20 mt-1.5 w-64 rounded-lg border border-black/8 bg-[var(--page-bg)]/95 p-3 backdrop-blur-md dark:border-white/10">
             <div className="space-y-3">
               <FilterSelect
                 label="Fulfillment"

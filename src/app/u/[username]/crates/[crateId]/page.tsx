@@ -120,7 +120,6 @@ export default function PublicCratePage() {
               videoIds={thumbnails.videoIds}
               name={crate.name}
               size="lg"
-              className="shadow-xl"
             />
             <div className="min-w-0 flex-1 space-y-3">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-from/90">
