@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import BraindanceBrandLink from "@/app/components/BraindanceBrandLink";
-import ProfileNavLink from "@/app/components/ProfileNavLink";
+import OrbitNavLink from "@/app/components/OrbitNavLink";
 import { SetsSearchField } from "@/app/components/dj-sets/SetsSearchField";
 import {
   scrollToCurrentDjSets,
@@ -56,7 +56,7 @@ export default function Header() {
         </div>
 
         <div className="flex items-center justify-end gap-5">
-          <ProfileNavLink placement="header" className="shrink-0" />
+          <OrbitNavLink placement="header" className="shrink-0" />
         </div>
       </div>
     </header>

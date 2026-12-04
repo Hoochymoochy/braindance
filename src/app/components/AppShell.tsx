@@ -6,7 +6,7 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import AuthSessionSync from "@/app/components/AuthSessionSync";
 import BraindanceBrandLink from "@/app/components/BraindanceBrandLink";
-import ProfileNavLink from "@/app/components/ProfileNavLink";
+import OrbitNavLink from "@/app/components/OrbitNavLink";
 import {
   HomeSearchProvider,
   scrollToCurrentDjSets,
@@ -23,6 +23,10 @@ import { cn } from "@/lib/utils";
 
 function isProfilePath(pathname: string): boolean {
   return pathname === "/profile" || pathname.startsWith("/profile/");
+}
+
+function isOrbitPath(pathname: string): boolean {
+  return pathname === "/orbit" || pathname.startsWith("/orbit/");
 }
 
 /** Public stream watch page (`/stream/:id`), not photo-upload etc. */
@@ -63,11 +67,7 @@ function MobileHeader({
         ) : (
           <div className="min-w-0 flex-1" aria-hidden />
         )}
-        <ProfileNavLink
-          placement="mobile"
-          variant="icon"
-          className="size-11"
-        />
+        <OrbitNavLink placement="mobile" className="size-11" />
       </div>
     </header>
   );
@@ -76,9 +76,11 @@ function MobileHeader({
 export default function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isProfile = isProfilePath(pathname);
+  const isOrbit = isOrbitPath(pathname);
   const isHome = pathname === "/";
   const isLogin = pathname === "/login";
   const isStreamWatch = isStreamWatchPath(pathname);
+  const isFullBleedHero = isHome || isOrbit;
 
   // Match header chrome breakpoint (`md` = 768px), not `lg`.
   const [isMobileViewport, setIsMobileViewport] = useState(false);
@@ -101,12 +103,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <main
         className={cn(
           isLogin ? "flex h-svh flex-col overflow-hidden" : "min-h-svh",
-          isHome
+          isFullBleedHero
             ? "pt-0"
             : isStreamWatch
               ? "pt-[calc(var(--nav-header-h)+env(safe-area-inset-top,0px))]"
               : "pt-[calc(var(--nav-header-h)+env(safe-area-inset-top,0px)+1.25rem)] md:pt-[calc(var(--nav-header-h)+env(safe-area-inset-top,0px))]",
-          isProfile || isStreamWatch
+          isProfile || isStreamWatch || isOrbit
             ? "pb-[env(safe-area-inset-bottom,0px)]"
             : "pb-[env(safe-area-inset-bottom,0px)] md:pb-[calc(var(--nav-footer-h)+env(safe-area-inset-bottom,0px))]",
           isStreamWatch &&
@@ -115,7 +117,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       >
         {children}
       </main>
-      {isProfile || isStreamWatch ? null : <Footer />}
+      {isProfile || isStreamWatch || isOrbit ? null : <Footer />}
     </HomeSearchProvider>
   );
 }

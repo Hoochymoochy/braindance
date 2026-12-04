@@ -10,6 +10,8 @@ type SetsSearchFieldProps = {
   /** Submit / Enter — open the best matching set. */
   onSubmit?: () => void;
   className?: string;
+  placeholder?: string;
+  label?: string;
 };
 
 export function SetsSearchField({
@@ -18,6 +20,8 @@ export function SetsSearchField({
   onClear,
   onSubmit,
   className,
+  placeholder = "Search all sets…",
+  label = "Search DJ sets",
 }: SetsSearchFieldProps) {
   return (
     <form
@@ -32,7 +36,7 @@ export function SetsSearchField({
     >
       <label className="block w-full">
         <span className="search-shine-ring" aria-hidden />
-        <span className="sr-only">Search DJ sets</span>
+        <span className="sr-only">{label}</span>
         <Search
           className="pointer-events-none absolute left-3.5 top-1/2 z-10 hidden h-4 w-4 -translate-y-1/2 text-zinc-500 md:block"
           aria-hidden
@@ -42,7 +46,7 @@ export function SetsSearchField({
           role="searchbox"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="Search all sets…"
+          placeholder={placeholder}
           enterKeyHint="search"
           autoComplete="off"
           className="relative z-[1] h-10 w-full rounded-full border border-white/10 bg-black py-0 pl-4 pr-10 text-base text-zinc-100 outline-none transition-[border-color] ease-bends placeholder:text-zinc-500 focus:border-transparent md:pl-11 md:pr-11 md:text-sm"
