@@ -6,6 +6,7 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import AppSettingsMenu from "@/app/components/AppSettingsMenu";
 import BraindanceBrandLink from "@/app/components/BraindanceBrandLink";
+import SignupNudge from "@/app/components/SignupNudge";
 import { usePastHomeHero } from "@/app/lib/hooks/usePastHomeHero";
 import { useLockBodyScroll } from "@/app/lib/hooks/useLockBodyScroll";
 import { cn } from "@/lib/utils";
@@ -75,6 +76,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer showOnMobile={showMobileFooter} />
+      <SignupNudge />
     </>
   );
 }

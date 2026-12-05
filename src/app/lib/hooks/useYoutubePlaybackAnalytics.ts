@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { trackEvent, type SetAnalyticsMeta } from "@/app/lib/analytics";
+import { recordGuestSetListen } from "@/app/lib/signup-nudge/guestListens";
 
 const MILESTONES: { seconds: number; event: string }[] = [
   { seconds: 30, event: "listen_30_seconds" },
@@ -131,6 +132,10 @@ export function useYoutubePlaybackAnalytics({
         if (seconds >= m.seconds && !firedMilestones.has(m.event)) {
           firedMilestones.add(m.event);
           trackEvent(m.event, payload);
+          // Guest signup nudge: count a set once they actually listen ~30s.
+          if (m.event === "listen_30_seconds" && payload.set_id) {
+            recordGuestSetListen(String(payload.set_id));
+          }
         }
       }
     };
