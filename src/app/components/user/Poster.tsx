@@ -79,7 +79,7 @@ export const EventPoster: React.FC<EventPosterProps> = ({
   return (
     <div
       ref={rootRef}
-      className={`glass-bends-card hover-glow-brand motion-enter-float group mx-auto w-full max-w-sm overflow-hidden rounded-none border border-black/8 shadow-lg hover:border-brand-from/35 sm:max-w-md md:max-w-lg${
+      className={`glass-bends-card hover-glow-brand motion-enter-float group mx-auto w-full max-w-sm overflow-hidden rounded-none border border-black/8 hover:border-brand-from/35 sm:max-w-md md:max-w-lg${
         inView ? " is-inview" : ""
       }`}
     >
@@ -111,7 +111,7 @@ export const EventPoster: React.FC<EventPosterProps> = ({
               tabIndex={0}
               onClick={handleClick}
               onTouchStart={handleClick}
-              className="cursor-pointer select-none rounded-full bg-brand-to px-4 py-1 text-sm font-semibold text-zinc-950 shadow-md transition-[background-color,box-shadow] duration-300 ease-in-out hover:bg-brand-via/90 sm:px-5 sm:py-2 sm:text-base"
+              className="cursor-pointer select-none rounded-full bg-brand-to px-4 py-1 text-sm font-semibold text-white transition-colors duration-300 ease-in-out hover:bg-brand-via/90 sm:px-5 sm:py-2 sm:text-base"
             >
               Join
             </div>

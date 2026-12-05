@@ -42,7 +42,6 @@ function FeaturedCrate({
           videoIds={crate.cover_video_ids}
           name={crate.name}
           size="feature"
-          className="shadow-lg"
         />
         <div className="min-w-0 space-y-1">
           <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500 dark:text-brand-from/65">
@@ -83,7 +82,7 @@ function FeaturedCrate({
           }}
         >
           <div
-            className="glass-bends w-full max-w-sm rounded-2xl p-5 shadow-lg"
+            className="glass-bends w-full max-w-sm rounded-2xl p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <h3

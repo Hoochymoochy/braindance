@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import {
@@ -11,13 +11,6 @@ import { MomentsTrackRow } from "@/app/components/profile/MomentsTrackRow";
 import { YoutubeThumbImage } from "@/app/components/ui/YoutubeThumbImage";
 import { cn } from "@/lib/utils";
 
-function defaultOpenIds(moments: Moment[]): Set<string> {
-  const groups = groupMomentsBySet(moments);
-  const initial = new Set<string>();
-  if (groups[0]) initial.add(groups[0].video_id);
-  return initial;
-}
-
 export function MomentsSetFolders({
   moments,
   onDelete,
@@ -26,16 +19,7 @@ export function MomentsSetFolders({
   onDelete?: (moment: Moment) => void | Promise<void>;
 }) {
   const groups = groupMomentsBySet(moments);
-  const [openIds, setOpenIds] = useState<Set<string>>(() =>
-    defaultOpenIds(moments)
-  );
-  const [didInitOpen, setDidInitOpen] = useState(moments.length > 0);
-
-  useEffect(() => {
-    if (didInitOpen || moments.length === 0) return;
-    setOpenIds(defaultOpenIds(moments));
-    setDidInitOpen(true);
-  }, [moments, didInitOpen]);
+  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
 
   const toggle = (videoId: string) => {
     setOpenIds((prev) => {
@@ -81,7 +65,7 @@ export function MomentsSetFolders({
                 href={`/stream/${group.video_id}`}
                 className="flex min-w-0 flex-1 items-center gap-3 py-3 pr-1"
               >
-                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-sm bg-zinc-200 shadow-sm dark:bg-zinc-900 sm:h-14 sm:w-20">
+                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-sm bg-zinc-200 dark:bg-zinc-900 sm:h-14 sm:w-20">
                   <YoutubeThumbImage
                     videoId={group.video_id}
                     sizes="160px"

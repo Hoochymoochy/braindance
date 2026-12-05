@@ -76,7 +76,7 @@ export function CrateCard({
           }}
         >
           <div
-            className="glass-bends w-full max-w-sm rounded-2xl p-5 shadow-lg"
+            className="glass-bends w-full max-w-sm rounded-2xl p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <h3

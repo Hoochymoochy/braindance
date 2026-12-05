@@ -13,6 +13,12 @@ declare global {
   }
 }
 
+const VISITOR_ID_KEY = "bd_visitor_id";
+const LAST_VISIT_KEY = "bd_last_visit_at";
+const VISIT_SESSION_KEY = "bd_visit_session";
+/** Window used to classify a later session as a return visit. */
+export const RETURNING_VISITOR_WINDOW_MS = 6 * 60 * 60 * 1000;
+
 /** Strip null/undefined so Umami only receives real metadata. */
 function compactProps(
   data?: AnalyticsProps
@@ -24,6 +30,27 @@ function compactProps(
     out[key] = value;
   }
   return Object.keys(out).length > 0 ? out : undefined;
+}
+
+function newVisitorId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `v_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+/** Stable anonymous id in localStorage so returns can be correlated in Umami. */
+export function getVisitorId(): string {
+  if (typeof window === "undefined") return "";
+  try {
+    const existing = localStorage.getItem(VISITOR_ID_KEY);
+    if (existing && existing.length > 0) return existing;
+    const id = newVisitorId();
+    localStorage.setItem(VISITOR_ID_KEY, id);
+    return id;
+  } catch {
+    return newVisitorId();
+  }
 }
 
 /**
@@ -40,6 +67,54 @@ export function trackEvent(name: string, data?: AnalyticsProps): void {
     const props = compactProps(data);
     if (props) track(name, props);
     else track(name);
+  } catch {
+    /* analytics must never break the app */
+  }
+}
+
+/** Retry briefly while the Umami script boots (e.g. referral redirects). */
+export function trackEventWhenReady(
+  name: string,
+  data?: AnalyticsProps,
+  attempts = 24
+): void {
+  if (typeof window === "undefined") return;
+  if (typeof window.umami?.track === "function") {
+    trackEvent(name, data);
+    return;
+  }
+  if (attempts <= 0) return;
+  window.setTimeout(() => trackEventWhenReady(name, data, attempts - 1), 250);
+}
+
+/**
+ * Once per browser tab session: if this device visited before and the gap is
+ * within 6 hours, fire `returning_visitor` with `visitor_id` for Umami.
+ */
+export function trackReturningVisitorIfNeeded(): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (sessionStorage.getItem(VISIT_SESSION_KEY)) return;
+    sessionStorage.setItem(VISIT_SESSION_KEY, "1");
+
+    const visitorId = getVisitorId();
+    const rawLast = localStorage.getItem(LAST_VISIT_KEY);
+    const now = Date.now();
+
+    if (rawLast) {
+      const last = Number(rawLast);
+      if (Number.isFinite(last) && last > 0) {
+        const gapMs = now - last;
+        if (gapMs > 0 && gapMs <= RETURNING_VISITOR_WINDOW_MS) {
+          trackEventWhenReady("returning_visitor", {
+            visitor_id: visitorId,
+            hours_since: Math.round((gapMs / (60 * 60 * 1000)) * 100) / 100,
+          });
+        }
+      }
+    }
+
+    localStorage.setItem(LAST_VISIT_KEY, String(now));
   } catch {
     /* analytics must never break the app */
   }

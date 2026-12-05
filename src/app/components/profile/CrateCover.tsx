@@ -59,7 +59,7 @@ export function CrateCover({
   return (
     <div
       className={cn(
-        "relative shrink-0 overflow-hidden rounded-sm bg-zinc-200 shadow-md dark:bg-zinc-900",
+        "relative shrink-0 overflow-hidden rounded-sm bg-zinc-200 dark:bg-zinc-900",
         sizeClass,
         className
       )}

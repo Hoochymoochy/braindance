@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Skip Vercel Image Optimization (transforms + image cache writes).
+    unoptimized: true,
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [

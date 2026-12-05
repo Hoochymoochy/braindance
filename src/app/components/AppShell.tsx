@@ -4,11 +4,22 @@ import { ReactNode, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
-import AppSettingsMenu from "@/app/components/AppSettingsMenu";
+import AuthSessionSync from "@/app/components/AuthSessionSync";
 import BraindanceBrandLink from "@/app/components/BraindanceBrandLink";
+import ProfileNavLink from "@/app/components/ProfileNavLink";
 import SignupNudge from "@/app/components/SignupNudge";
-import { usePastHomeHero } from "@/app/lib/hooks/usePastHomeHero";
+import {
+  HomeSearchProvider,
+  scrollToCurrentDjSets,
+  useHomeSearch,
+} from "@/app/components/dj-sets/HomeSearchContext";
+import { SetsSearchField } from "@/app/components/dj-sets/SetsSearchField";
+import { RandomSetButton } from "@/app/components/dj-sets/RandomSetButton";
 import { useLockBodyScroll } from "@/app/lib/hooks/useLockBodyScroll";
+import {
+  homeHeaderChromeClass,
+  useHomeHeaderSolid,
+} from "@/app/lib/hooks/useHomeHeaderSolid";
 import { cn } from "@/lib/utils";
 
 function isProfilePath(pathname: string): boolean {
@@ -20,13 +31,55 @@ function isStreamWatchPath(pathname: string): boolean {
   return /^\/stream\/[^/]+\/?$/.test(pathname);
 }
 
+function MobileHeader({
+  isHome,
+  isStreamWatch,
+}: {
+  isHome: boolean;
+  isStreamWatch: boolean;
+}) {
+  const { query, setQuery } = useHomeSearch();
+  const solid = useHomeHeaderSolid();
+
+  return (
+    <header
+      className={cn(homeHeaderChromeClass(solid), "md:hidden")}
+      role="banner"
+      data-header-solid={solid ? "true" : "false"}
+    >
+      <div className="flex items-center gap-2 px-4 py-3">
+        <BraindanceBrandLink variant="icon" className="size-11" />
+        {isHome ? (
+          <SetsSearchField
+            value={query}
+            onChange={setQuery}
+            onClear={() => setQuery("")}
+            onSubmit={scrollToCurrentDjSets}
+            className="max-w-none flex-1"
+          />
+        ) : isStreamWatch ? (
+          <div className="flex min-w-0 flex-1 justify-center">
+            <RandomSetButton size="header" />
+          </div>
+        ) : (
+          <div className="min-w-0 flex-1" aria-hidden />
+        )}
+        <ProfileNavLink
+          placement="mobile"
+          variant="icon"
+          className="size-11"
+        />
+      </div>
+    </header>
+  );
+}
+
 export default function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const showMobileFooter = isProfilePath(pathname);
+  const isProfile = isProfilePath(pathname);
   const isHome = pathname === "/";
+  const isLogin = pathname === "/login";
   const isStreamWatch = isStreamWatchPath(pathname);
-  const pastHero = usePastHomeHero();
-  const hideMobileSettings = isHome && !pastHero;
 
   // Match header chrome breakpoint (`md` = 768px), not `lg`.
   const [isMobileViewport, setIsMobileViewport] = useState(false);
@@ -38,45 +91,33 @@ export default function AppShell({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  useLockBodyScroll(isStreamWatch && isMobileViewport);
+  // Stream + login: lock page scroll on mobile; tracklist scrolls inside itself.
+  useLockBodyScroll((isStreamWatch || isLogin) && isMobileViewport);
 
   return (
-    <>
+    <HomeSearchProvider>
+      <AuthSessionSync />
       <Header />
-      <header
-        className={cn(
-          "glass-nav-header fixed left-0 right-0 top-0 z-50 border-b pt-[env(safe-area-inset-top)] transition-[transform,opacity] duration-bends ease-bends md:hidden",
-          hideMobileSettings
-            ? "pointer-events-none -translate-y-full opacity-0"
-            : "translate-y-0 opacity-100"
-        )}
-        aria-hidden={hideMobileSettings}
-        inert={hideMobileSettings ? true : undefined}
-        role="banner"
-      >
-        <div className="flex items-center justify-between gap-3 px-4 py-3">
-          <BraindanceBrandLink className="min-w-0" />
-          <AppSettingsMenu menuPlacement="mobile" />
-        </div>
-      </header>
+      <MobileHeader isHome={isHome} isStreamWatch={isStreamWatch} />
       <main
         className={cn(
-          "min-h-svh",
+          isLogin ? "flex h-svh flex-col overflow-hidden" : "min-h-svh",
           isHome
             ? "pt-0"
-            : "pt-[calc(var(--nav-header-h)+env(safe-area-inset-top,0px)+1.25rem)] md:pt-[calc(var(--nav-header-h)+env(safe-area-inset-top,0px))]",
-          showMobileFooter
-            ? "pb-[calc(var(--nav-footer-h)+env(safe-area-inset-bottom,0px))]"
+            : isStreamWatch
+              ? "pt-[calc(var(--nav-header-h)+env(safe-area-inset-top,0px))]"
+              : "pt-[calc(var(--nav-header-h)+env(safe-area-inset-top,0px)+1.25rem)] md:pt-[calc(var(--nav-header-h)+env(safe-area-inset-top,0px))]",
+          isProfile || isStreamWatch
+            ? "pb-[env(safe-area-inset-bottom,0px)]"
             : "pb-[env(safe-area-inset-bottom,0px)] md:pb-[calc(var(--nav-footer-h)+env(safe-area-inset-bottom,0px))]",
-          // Stream mobile: contain overscroll without a fixed fullscreen shell (that broke layout).
           isStreamWatch &&
             "max-md:overflow-x-hidden max-md:overscroll-none"
         )}
       >
         {children}
       </main>
-      <Footer showOnMobile={showMobileFooter} />
+      {isProfile || isStreamWatch ? null : <Footer />}
       <SignupNudge />
-    </>
+    </HomeSearchProvider>
   );
 }

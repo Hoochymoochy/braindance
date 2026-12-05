@@ -43,7 +43,6 @@ export function StreamCard({
   showAddToCrate?: boolean;
 }) {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const impressedRef = useRef(false);
   const [inView, setInView] = useState(false);
   const [enterDelay, setEnterDelay] = useState("0ms");
   const [crateOpen, setCrateOpen] = useState(false);
@@ -97,18 +96,6 @@ export function StreamCard({
 
         setEnterDelay(`${(index % 3) * 70}ms`);
         setInView(true);
-
-        if (!impressedRef.current) {
-          impressedRef.current = true;
-          trackEvent("set_impression", {
-            set_id: set.video_id,
-            set_title: set.title,
-            artist: set.channel,
-            position: index,
-            source,
-          });
-        }
-
         observer.disconnect();
       },
       { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
@@ -116,7 +103,7 @@ export function StreamCard({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [set.video_id, set.title, set.channel, index, source]);
+  }, [index]);
 
   const href = `/stream/${set.video_id}?src=${encodeURIComponent(source)}`;
 
