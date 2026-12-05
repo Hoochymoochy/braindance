@@ -92,35 +92,50 @@ export default function SignupNudge() {
     >
       <div
         className={cn(
-          "pointer-events-auto motion-enter glass-bends relative w-full max-w-sm rounded-2xl border border-black/8 p-4 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.35)] dark:border-white/10",
+          "pointer-events-auto motion-enter glass-bends relative w-full max-w-sm overflow-hidden rounded-2xl border border-black/8 p-4 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.35)] dark:border-white/10",
           "md:max-w-xs"
         )}
         style={{ animationDelay: "40ms" }}
       >
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-from via-brand-via to-brand-to"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute -left-10 -top-12 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgb(var(--brand-from-rgb)_/_0.22),transparent_70%)] blur-xl"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute -bottom-14 -right-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgb(var(--brand-via-rgb)_/_0.16),transparent_70%)] blur-xl"
+          aria-hidden
+        />
+
         <button
           type="button"
           onClick={() => dismiss("dismiss")}
           aria-label="Dismiss"
-          className="absolute right-2.5 top-2.5 inline-flex size-8 items-center justify-center rounded-full text-zinc-400 transition-colors duration-bends-fast ease-bends hover:text-zinc-700 dark:hover:text-zinc-200"
+          className="absolute right-2.5 top-2.5 z-10 inline-flex size-8 items-center justify-center rounded-full text-zinc-400 transition-colors duration-bends-fast ease-bends hover:text-zinc-700 dark:hover:text-zinc-200"
         >
           <X className="size-4" aria-hidden />
         </button>
 
-        <p className="pr-8 text-sm font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-100">
-          You&apos;ve found something worth keeping.
-        </p>
-        <p className="mt-1.5 text-sm leading-snug text-zinc-600 dark:text-zinc-400">
-          Create an account so you don&apos;t lose it.
-        </p>
+        <div className="relative">
+          <p className="pr-8 text-sm font-semibold tracking-[-0.02em] text-gradient-bends">
+            You&apos;ve found something worth keeping.
+          </p>
+          <p className="mt-1.5 text-sm leading-snug text-zinc-600 dark:text-zinc-400">
+            Create an account so you don&apos;t lose it.
+          </p>
 
-        <div className="mt-3.5">
-          <Link
-            href="/login?mode=signup"
-            onClick={() => dismiss("cta")}
-            className="inline-flex items-center justify-center rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-[background-color,transform] duration-bends-fast ease-bends hover:bg-zinc-800 active:scale-[0.98] dark:bg-brand-from dark:text-zinc-950 dark:hover:bg-brand-via"
-          >
-            Create account
-          </Link>
+          <div className="mt-3.5">
+            <Link
+              href="/login?mode=signup"
+              onClick={() => dismiss("cta")}
+              className="inline-flex items-center justify-center rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-[background-color,transform] duration-bends-fast ease-bends hover:bg-zinc-800 active:scale-[0.98] dark:bg-brand-from dark:text-zinc-950 dark:hover:bg-brand-via"
+            >
+              Create account
+            </Link>
+          </div>
         </div>
       </div>
     </div>
