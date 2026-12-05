@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      {
+        source: "/shop",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/shop/:path*",
+        destination: "/",
+        permanent: false,
+      },
     ];
   },
   images: {
