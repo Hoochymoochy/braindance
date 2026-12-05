@@ -57,7 +57,7 @@ export function AdminGate({ children }: { children: ReactNode }) {
           Admin sign-in
         </h1>
         <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
-          Log in with your admin email to manage merch.
+          Log in with your admin email to manage the catalog and merch.
         </p>
         <Link
           href="/login"

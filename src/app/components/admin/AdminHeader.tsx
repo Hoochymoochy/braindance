@@ -12,7 +12,7 @@ export function AdminHeader() {
   return (
     <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
       <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
-        Merch admin
+        Admin
       </h1>
       {showAdd ? (
         <Link

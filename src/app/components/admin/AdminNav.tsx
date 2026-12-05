@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 const LINKS: { href: string; label: string; exact?: boolean }[] = [
   { href: "/admin", label: "Overview", exact: true },
+  { href: "/admin/dj-sets", label: "DJ sets" },
   { href: "/admin/products", label: "Products" },
   { href: "/admin/orders", label: "Orders" },
 ];
