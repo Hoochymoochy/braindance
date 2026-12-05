@@ -12,6 +12,8 @@ import {
 import { routeError, routeLog } from "@/app/lib/routeLog";
 
 export const runtime = "nodejs";
+/** Ingest can exceed the default serverless cap while pulling comments. */
+export const maxDuration = 60;
 
 const LOG = "api/admin/dj-sets/add";
 /** Manual ingest can pull comments + metadata; allow a long wait. */
@@ -38,14 +40,13 @@ export async function POST(request: NextRequest) {
 
     const primary = getPrimaryBackendUrl();
     const backup = getBackupBackendUrl(LOG);
-    const path = "/dj-sets/add";
-    const payload = JSON.stringify({ video_link: raw });
+    // Prefer query param — backend accepts it, and avoids body/content-type quirks.
+    const path = `/dj-sets/add?video_link=${encodeURIComponent(raw)}`;
 
     const tryPost = async (base: string) =>
       fetchJsonWithTimeout(`${base}${path}`, INGEST_TIMEOUT_MS, LOG, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: payload,
+        revalidateSeconds: false,
       });
 
     let data: unknown;

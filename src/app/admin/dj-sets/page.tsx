@@ -49,7 +49,16 @@ function AddDjSetForm() {
         method: "POST",
         body: JSON.stringify({ video_link: link }),
       });
-      const data = (await res.json()) as AddResult & { error?: string };
+      const text = await res.text();
+      let data: AddResult & { error?: string } = {};
+      try {
+        data = text ? (JSON.parse(text) as AddResult & { error?: string }) : {};
+      } catch {
+        setError(
+          `Add failed (${res.status}): server returned a non-JSON response. Try again, or check BACKEND_URL.`
+        );
+        return;
+      }
       if (!res.ok) {
         setError(data.error || `Add failed (${res.status})`);
         return;
